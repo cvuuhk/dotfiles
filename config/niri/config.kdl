@@ -129,7 +129,7 @@ layout {
     // - "always", the focused column will always be centered.
     // - "on-overflow", focusing a column will center it if it doesn't fit
     //   together with the previously focused column.
-    center-focused-column "never"
+    center-focused-column "on-overflow"
 
     // Always keep an empty workspace at the very start, so workspaces can
     // also be created and switched to upward.
@@ -286,6 +286,7 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "fcitx5"
+spawn-at-startup "mako"
 // spawn-at-startup "waybar"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
@@ -294,6 +295,8 @@ spawn-sh-at-startup "gentoo-pipewire-launcher restart"
 spawn-sh-at-startup "sudo nvidia-smi --lock-gpu-clocks=3120,3120 && sudo nvidia-smi --lock-memory-clocks=21002,21002"
 // spawn-sh-at-startup "swaybg -m fill -i ~/.wallpaper.png"
 spawn-sh-at-startup "~/.config/niri/wallpaper.sh"
+// 语音输入 daemon（顺风耳）：同时负责 whisper-server 与录音
+spawn-sh-at-startup "pgrep -x windEar >/dev/null || windEar daemon >> /var/log/windEar/windEar.log 2>&1"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -396,6 +399,9 @@ binds {
     Super+P      hotkey-overlay-title="fuzzel"   { spawn "fuzzel" "--width=50" "--lines=25"; }
     Super+B      hotkey-overlay-title="toggle waybar" { spawn-sh "pgrep -x waybar >/dev/null && pkill -USR1 -x waybar || waybar"; }
 
+    // 顺风耳：右 Alt 切换录音
+    Alt+Alt_R repeat=false hotkey-overlay-title="WindEar" { spawn "windEar" "toggle"; }
+
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
     // For example, this is a standard bind to toggle the screen reader (orca).
@@ -405,13 +411,10 @@ binds {
     // The allow-when-locked=true property makes them work even when the session is locked.
     // Using spawn-sh allows to pass multiple arguments together with the command.
     // "-l 1.0" limits the volume to 100%.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/.config/niri/volume.sh up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/.config/niri/volume.sh down"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "~/.config/niri/volume.sh mute"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
-
-    Super+F11 { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
-    Super+F12 { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+ -l 1.0"; }
 
     // Example media keys mapping using playerctl.
     // This will work with any MPRIS-enabled media player.
@@ -681,9 +684,10 @@ environment {
     LANG "zh_CN.UTF-8"
     LC_MESSAGES "en_US.UTF-8"
     _JAVA_AWT_WM_NONREPARENTING "1"
-    XMODIFIERS "'@im=fcitx'"
+    XMODIFIERS "@im=fcitx"
+    // Qt 在非 KDE 的 Wayland 合成器下仍需 fcitx im module；
+    // GTK3/4 原生 Wayland 走 text-input-v3，不设 GTK_IM_MODULE（否则 fcitx5 会弹 Wayland 诊断通知）
     QT_IM_MODULE "fcitx"
-    GTK_IM_MODULE "fcitx"
     QT_QPA_PLATFORM "wayland"
     QT_QPA_PLATFORMTHEME "qt6ct"
 
