@@ -12,7 +12,7 @@ return {
     bigfile = { enabled = false },
     dashboard = { enabled = false, },
     explorer = { enabled = true },
-    indent = { enabled = true },
+    indent = { enabled = false },
     input = { enabled = false },
     picker = { enabled = false },
     notifier = { enabled = false },
