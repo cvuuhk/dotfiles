@@ -1,0 +1,19 @@
+# mako 通知配置
+
+anchor=bottom-center
+# 底部有 waybar（约 30px，位于 bottom 层），把通知垫高到它上方
+outer-margin=0,0,40,0
+layer=overlay
+width=240
+default-timeout=1200
+icons=1
+max-icon-size=48
+icon-path=/usr/share/icons/Papirus-Dark:/usr/share/icons/Adwaita
+progress-color=over #4C7899FF
+border-radius=6
+margin=10
+
+# 音量 OSD：同一应用的通知分组，只显示最新一条，连续按键时刷新气泡而不是堆叠。
+[app-name=osd-volume]
+group-by=app-name
+format=<b>%s</b>\n%b
