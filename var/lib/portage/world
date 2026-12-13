@@ -1,3 +1,4 @@
+app-accessibility/whisper-cpp
 app-admin/eclean-kernel
 app-admin/sudo
 app-admin/sysklogd
@@ -13,6 +14,7 @@ app-eselect/eselect-repository
 app-i18n/fcitx-configtool
 app-i18n/fcitx-gtk
 app-i18n/fcitx-rime
+app-i18n/fcitx5-windEar
 app-i18n/fcitx:5
 app-misc/fastfetch
 app-misc/jq
@@ -44,6 +46,9 @@ dev-java/openjdk
 dev-lang/rust
 dev-lang/tcl
 dev-python/pip
+dev-util/android-studio
+dev-util/android-tools
+dev-util/android-udev-rules
 dev-util/bear
 dev-util/meld
 dev-util/nvidia-cuda-toolkit
@@ -56,6 +61,7 @@ dev-vcs/lazygit
 games-misc/cowsay
 gui-apps/awww
 gui-apps/fuzzel
+gui-apps/mako
 gui-apps/qt6ct
 gui-apps/waybar
 gui-apps/wl-clipboard
@@ -86,6 +92,7 @@ net-analyzer/wireshark
 net-fs/samba
 net-im/telegram-desktop
 net-libs/nodejs
+net-misc/bruno-bin
 net-misc/chrony
 net-misc/dhcpcd
 net-misc/telnet-bsd
@@ -115,8 +122,10 @@ sys-process/lsof
 sys-process/nvtop
 virtual/jdk:21
 www-client/firefox
+www-servers/nginx
 x11-base/xorg-server
 x11-drivers/nvidia-drivers
+x11-libs/libnotify
 x11-misc/pcmanfm
 x11-terms/kitty
 x11-themes/arc-theme
