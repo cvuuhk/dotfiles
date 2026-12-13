@@ -1,5 +1,5 @@
-export http_proxy="http://localhost:7890"
-export https_proxy=$http_proxy
+# export http_proxy="http://127.0.0.1:7890"
+# export https_proxy=$http_proxy
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -135,6 +135,11 @@ function ra() {
 
 function niris() {
   dbus-run-session niri --session
+}
+
+function towindows () {
+  sudo efibootmgr --bootnext 0000
+  reboot
 }
 
 _fmt_elapsed() {
